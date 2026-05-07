@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bf7i73vwenvfl"]
+
+[ext_resource type="Script" uid="uid://dgcbbolt1qu8" path="res://console.gd" id="1_buh4c"]
+[ext_resource type="Script" uid="uid://cayf34p7667el" path="res://chart.gd" id="2_buh4c"]
+
+[node name="Console" type="Control" unique_id=944875845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_buh4c")
+
+[node name="ConsoleLayer" type="CanvasLayer" parent="." unique_id=58752592]
+
+[node name="ConsolePanel" type="PanelContainer" parent="ConsoleLayer" unique_id=1747941386]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="ConsoleLayer/ConsolePanel" unique_id=1440825885]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ConsoleLayer/ConsolePanel/Margin" unique_id=1549118325]
+layout_mode = 2
+
+[node name="Screen" type="RichTextLabel" parent="ConsoleLayer/ConsolePanel/Margin/VBox" unique_id=727934056]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+scroll_following = true
+scroll_following_visible_characters = true
+
+[node name="Input" type="LineEdit" parent="ConsoleLayer/ConsolePanel/Margin/VBox" unique_id=583753019]
+layout_mode = 2
+keep_editing_on_text_submit = true
+
+[node name="Chart" type="Control" parent="ConsoleLayer/ConsolePanel/Margin/VBox" unique_id=854981896]
+visible = false
+layout_mode = 2
+script = ExtResource("2_buh4c")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1638029158]
